@@ -173,7 +173,7 @@
   .dia-tots div{font-size:12.5px;color:var(--muted);}
   .dia-tots b{display:block;font-family:'IBM Plex Mono',monospace;font-size:18px;color:var(--ink);font-weight:600;white-space:nowrap;}
   .dia-tots .fuerte b{font-size:24px;}
-  .cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-bottom:26px;}
+  .cards3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:26px;}
   .g-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0;}
   .g-card h3{font-size:16.5px;display:flex;align-items:center;gap:9px;}
   .g-card p{margin:-6px 0 0;font-size:13px;color:var(--muted);}
@@ -181,6 +181,8 @@
   .mark{width:12px;height:12px;border-radius:3px;flex-shrink:0;display:inline-block;}
   .mk-local{background:#111111;}
   .mk-materia{background:#8A8A8A;}
+  .mk-personal{background:#fff;border:2px solid #111;}
+  @media (max-width:860px){.cards3{grid-template-columns:minmax(0,1fr);}}
   .mk-sueldo{background:repeating-linear-gradient(45deg,#111 0 2px,#fff 2px 4px);border:1px solid #111;}
   .chips{display:flex;flex-wrap:wrap;gap:6px;}
   .chip{background:var(--bg);border:1px solid var(--line);color:var(--ink-soft);border-radius:100px;padding:6px 11px;font-family:'Inter',sans-serif;font-size:12.5px;cursor:pointer;transition:border-color .15s ease,color .15s ease;}
@@ -375,6 +377,7 @@
             <div>Local<b id="d-local">$0.00</b></div>
             <div>Materia prima<b id="d-materia">$0.00</b></div>
             <div>Sueldos<b id="d-sueldo">$0.00</b></div>
+            <div>Personales<b id="d-personal">$0.00</b></div>
             <div class="fuerte">Gastado ese día<b id="d-total">$0.00</b></div>
           </div>
         </div>
@@ -436,6 +439,24 @@
               <span class="fin">Recibe</span><span class="n fin" id="r-recibe">$0.00</span>
             </div>
             <button class="c-btn" type="submit">Registrar pago</button>
+          </form>
+
+          <form class="g-card" id="f-personal">
+            <h3><span class="mark mk-personal"></span>Gastos personales</h3>
+            <p>Lo que se saca del negocio para gastos de la casa o propios.</p>
+            <div class="chips" data-destino="personal-conc">
+              <button type="button" class="chip">Comida</button>
+              <button type="button" class="chip">Transporte</button>
+              <button type="button" class="chip">Salud</button>
+              <button type="button" class="chip">Casa</button>
+              <button type="button" class="chip">Ropa</button>
+              <button type="button" class="chip">Saldo celular</button>
+            </div>
+            <div class="two">
+              <div class="c-field"><label for="personal-conc">Concepto</label><input id="personal-conc" type="text" placeholder="Ej. Pasajes"></div>
+              <div class="c-field"><label for="personal-monto">Monto</label><input id="personal-monto" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00"></div>
+            </div>
+            <button class="c-btn" type="submit">Anotar gasto personal</button>
           </form>
         </div>
 
@@ -1083,7 +1104,8 @@ const receiptsCol = collection(db, "receipts");
   const CAT = {
     local:   { txt:'Gastos del local', corto:'Local', mk:'mk-local', color:'#111111' },
     materia: { txt:'Materia prima', corto:'Materia prima', mk:'mk-materia', color:'#8A8A8A' },
-    sueldo:  { txt:'Sueldo de trabajadores', corto:'Sueldos', mk:'mk-sueldo', color:'repeating-linear-gradient(45deg,#111 0 3px,#fff 3px 6px)' }
+    sueldo:  { txt:'Sueldo de trabajadores', corto:'Sueldos', mk:'mk-sueldo', color:'repeating-linear-gradient(45deg,#111 0 3px,#fff 3px 6px)' },
+    personal:{ txt:'Gastos personales', corto:'Personales', mk:'mk-personal', color:'#C4C4C4' }
   };
   const FREC = { diario:'Diario', semanal:'Semanal', quincenal:'Quincenal', mensual:'Mensual' };
 
@@ -1208,6 +1230,7 @@ const receiptsCol = collection(db, "receipts");
   }
   formSimple('f-local', 'local');
   formSimple('f-materia', 'materia');
+  formSimple('f-personal', 'personal');
 
   // Sueldo con descuento
   const sTrab = $('s-trab'), sSueldo = $('s-sueldo'), sDesc = $('s-desc'), sMotivo = $('s-motivo');
@@ -1259,6 +1282,7 @@ const receiptsCol = collection(db, "receipts");
     $('d-local').textContent = money(porTipo('local'));
     $('d-materia').textContent = money(porTipo('materia'));
     $('d-sueldo').textContent = money(porTipo('sueldo'));
+    $('d-personal').textContent = money(porTipo('personal'));
     $('d-total').textContent = money(sumar(delDia,'monto'));
     $('titulo-dia').textContent = 'Anotado el ' + formatLargo(dia);
     const cont = $('lista-gastos-dia');
@@ -1367,13 +1391,14 @@ const receiptsCol = collection(db, "receipts");
     $('k-transf').textContent = money(totTransf);
     $('k-transf-s').textContent = plural(recibosMesRes.length,'comprobante','comprobantes') + (porRevisar ? ` · ${porRevisar} por revisar` : '');
     $('k-gastos').textContent = money(totGastos);
-    $('k-gastos-s').textContent = plural(gastosMesRes.length,'registro','registros');
+    const totPersonal = sumar(gastosMesRes.filter(g=>g.tipo==='personal'),'monto');
+    $('k-gastos-s').textContent = plural(gastosMesRes.length,'registro','registros') + (totPersonal ? ` · ${money(totPersonal)} personales` : '');
     $('k-queda').textContent = (queda<0?'−':'') + money(Math.abs(queda));
     $('k-queda').style.color = queda < 0 ? '#B23B3B' : '#1E7D45';
     $('k-queda-s').textContent = totTransf ? `Los gastos son el ${Math.round(totGastos/totTransf*100)}% de las transferencias` : 'Sin transferencias este mes';
 
     // Barras por categoría
-    const tipos = ['materia','sueldo','local'];
+    const tipos = ['materia','sueldo','local','personal'];
     const tot = {}; tipos.forEach(t=>tot[t] = sumar(gastosMesRes.filter(g=>g.tipo===t),'monto'));
     const mayor = Math.max(...tipos.map(t=>tot[t])) || 1;
     tipos.sort((a,b)=>tot[b]-tot[a]);
@@ -1385,7 +1410,7 @@ const receiptsCol = collection(db, "receipts");
 
     // Tabla de gastos agrupada
     let filas = '';
-    ['local','materia','sueldo'].forEach(t=>{
+    ['local','materia','sueldo','personal'].forEach(t=>{
       const grupo = gastosMesRes.filter(g=>g.tipo===t).sort((a,b)=>a.dia<b.dia?-1:a.dia>b.dia?1:0);
       if(!grupo.length) return;
       grupo.forEach(g=>{
