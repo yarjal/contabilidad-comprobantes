@@ -151,6 +151,107 @@
   #lista-recientes.censurado .receipt-thumb,
   #lista-recientes.censurado .receipt-edit{pointer-events:none;}
   #lista-recientes.censurado .receipt-edit{opacity:.35;}
+  /* ---------- Contabilidad ---------- */
+  #view-conta{max-width:1000px;}
+  .seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:24px;}
+  .seg button{background:none;border:none;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;color:var(--ink-soft);padding:9px 16px;border-radius:7px;cursor:pointer;transition:background .15s ease,color .15s ease;}
+  .seg button:hover{background:#F0F0F0;color:var(--ink);}
+  .seg button.active{background:var(--black);color:#fff;}
+  .sub{display:none;}
+  .sub.active{display:block;}
+  .c-field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px;}
+  .c-field input,.c-field select{width:100%;font-family:'Inter',sans-serif;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid #CFCFCF;border-radius:8px;padding:10px 12px;}
+  .c-field input:focus,.c-field select:focus{outline:2px solid var(--ink);outline-offset:-1px;border-color:var(--ink);}
+  .c-btn{background:var(--black);color:#fff;border:none;border-radius:8px;padding:12px 18px;font-family:'Inter',sans-serif;font-size:14.5px;font-weight:600;cursor:pointer;transition:background .15s ease,transform .1s ease;}
+  .c-btn:hover{background:var(--black-hover);}
+  .c-btn:active{transform:scale(0.98);}
+  .c-del{background:none;border:1px solid var(--line);color:#B23B3B;border-radius:7px;padding:8px 12px;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;}
+  .c-del:hover,.c-del.confirmar{background:#FDEAEA;border-color:#F0B4B4;}
+  .dia-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 28px;margin-bottom:20px;}
+  .dia-bar .c-field{width:190px;}
+  .dia-tots{display:flex;flex-wrap:wrap;gap:8px 26px;}
+  .dia-tots div{font-size:12.5px;color:var(--muted);}
+  .dia-tots b{display:block;font-family:'IBM Plex Mono',monospace;font-size:18px;color:var(--ink);font-weight:600;white-space:nowrap;}
+  .dia-tots .fuerte b{font-size:24px;}
+  .cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-bottom:26px;}
+  .g-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0;}
+  .g-card h3{font-size:16.5px;display:flex;align-items:center;gap:9px;}
+  .g-card p{margin:-6px 0 0;font-size:13px;color:var(--muted);}
+  .g-card .c-btn{margin-top:auto;}
+  .mark{width:12px;height:12px;border-radius:3px;flex-shrink:0;display:inline-block;}
+  .mk-local{background:#111111;}
+  .mk-materia{background:#8A8A8A;}
+  .mk-sueldo{background:repeating-linear-gradient(45deg,#111 0 2px,#fff 2px 4px);border:1px solid #111;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .chip{background:var(--bg);border:1px solid var(--line);color:var(--ink-soft);border-radius:100px;padding:6px 11px;font-family:'Inter',sans-serif;font-size:12.5px;cursor:pointer;transition:border-color .15s ease,color .15s ease;}
+  .chip:hover{border-color:var(--ink);color:var(--ink);}
+  .two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;}
+  .recibe{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:5px 12px;font-size:13.5px;color:var(--ink-soft);}
+  .recibe .n{text-align:right;font-family:'IBM Plex Mono',monospace;color:var(--ink);white-space:nowrap;}
+  .recibe .rojo{color:#B23B3B;}
+  .recibe .fin{border-top:1px solid var(--line);padding-top:8px;margin-top:3px;font-weight:600;color:var(--ink);}
+  .recibe .n.fin{font-size:22px;color:#1E7D45;}
+  .g-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);}
+  .g-item .conc{font-size:14.5px;}
+  .g-item .det{font-size:12.5px;color:var(--muted);margin-top:2px;}
+  .g-item .monto{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;white-space:nowrap;}
+  .t-row{display:grid;grid-template-columns:1.2fr 1fr .8fr .9fr auto;gap:10px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px;}
+  .t-row .c-field label{font-size:11.5px;}
+  .t-row .c-field input,.t-row .c-field select{font-size:15px;padding:8px 10px;}
+  .form-trab{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:22px;}
+  .form-trab h3{font-size:16.5px;margin-bottom:14px;}
+  .form-trab .t-row{border:none;padding:0;margin:0;}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-bottom:24px;}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;}
+  .kpi .k-l{font-size:12.5px;color:var(--muted);}
+  .kpi .k-v{font-family:'IBM Plex Mono',monospace;font-size:clamp(22px,3vw,28px);font-weight:600;margin-top:6px;white-space:nowrap;}
+  .kpi .k-s{font-size:12.5px;color:var(--muted);margin-top:4px;}
+  .kpi.negro{background:var(--black);border-color:var(--black);color:#fff;}
+  .kpi.negro .k-l,.kpi.negro .k-s{color:#B5B5B5;}
+  .bloque{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:22px;}
+  .bloque h3{font-size:16.5px;margin-bottom:14px;}
+  .barras{display:flex;flex-direction:column;gap:12px;}
+  .barra{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px;}
+  .barra .pista{height:14px;background:#EFEFEF;border-radius:4px;overflow:hidden;}
+  .barra .relleno{height:100%;border-radius:4px;}
+  .barra .v{font-family:'IBM Plex Mono',monospace;font-size:13.5px;white-space:nowrap;}
+  .scroll{overflow-x:auto;}
+  table.tb{width:100%;border-collapse:collapse;font-size:14px;}
+  .tb th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;}
+  .tb td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;}
+  .tb .num{text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap;}
+  .tb tr.subt td{background:#F4F4F4;font-weight:600;}
+  .tb tr.tot td{font-weight:700;font-size:15px;border-top:2px solid var(--ink);border-bottom:none;}
+  .tb .rojo{color:#B23B3B;}
+  .tb .verde{color:#1E7D45;}
+  .tb .cat{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;}
+  .dos-bloques{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 18px;}
+  .c-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(16px);background:var(--black);color:#fff;padding:12px 18px;border-radius:8px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:60;max-width:calc(100vw - 32px);}
+  .c-toast.ver{opacity:1;transform:translateX(-50%) translateY(0);}
+  @media (max-width:760px){
+    .t-row{grid-template-columns:1fr 1fr;}
+    .t-row .full{grid-column:span 2;}
+  }
+  @media (max-width:680px){
+    .c-toast{bottom:92px;}
+    .barra{grid-template-columns:92px minmax(0,1fr) auto;}
+    .g-item{grid-template-columns:minmax(0,1fr) auto;}
+    .g-item .mark{display:none;}
+    .g-item .c-del{grid-column:span 2;justify-self:start;}
+    .tb{font-size:13px;}
+    .tb th,.tb td{padding:7px 5px;}
+    .stack thead{display:none;}
+    .stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line);}
+    .stack td{display:flex;justify-content:space-between;gap:12px;border:none;padding:3px 4px;text-align:right;}
+    .stack td::before{content:attr(data-l);color:var(--muted);text-align:left;font-family:'Inter',sans-serif;}
+    .stack tr.subt,.stack tr.tot{display:flex;justify-content:space-between;gap:0;}
+    .stack tr.subt td,.stack tr.tot td{display:block;text-align:left;padding:4px;}
+    .stack tr.subt td::before,.stack tr.tot td::before{content:none;}
+    .stack .m-hide{display:none !important;}
+    .seg{display:flex;}
+    .seg button{flex:1 1 auto;padding:9px 10px;font-size:13.5px;}
+  }
+
   @media (prefers-reduced-motion:reduce){.total-block.oculto .luigi-total{animation:none;}}
   @media (max-width:680px){
     .luigi-total{height:46px;}
@@ -177,6 +278,10 @@
     <button class="nav-btn" data-view="graficas">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10"/><path d="M12 20V4"/><path d="M20 20v-7"/></svg>
       Gráficas de ventas
+    </button>
+    <button class="nav-btn" data-view="conta">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h2"/><path d="M14 11h2"/><path d="M8 15h2"/><path d="M14 15h2"/></svg>
+      Contabilidad
     </button>
   </nav>
 
@@ -247,16 +352,167 @@
       <div class="recent-title" style="margin-top:28px;">Distribución de la semana</div>
       <div class="chart-wrap" id="chart-torta"></div>
     </section>
+
+    <section class="view" id="view-conta">
+      <div class="view-header">
+        <h2>Contabilidad</h2>
+        <p>Anota cada día lo que se gasta. Al final del mes, el resumen arma la tabla con todo.</p>
+      </div>
+      <div class="seg" id="conta-seg">
+        <button type="button" data-sub="registro" class="active">Registro diario</button>
+        <button type="button" data-sub="trabajadores">Trabajadores</button>
+        <button type="button" data-sub="resumen">Resumen del mes</button>
+      </div>
+
+      <!-- Registro diario -->
+      <div class="sub active" id="sub-registro">
+        <div class="dia-bar">
+          <div class="c-field">
+            <label for="c-dia">Día que estás anotando</label>
+            <input type="date" id="c-dia">
+          </div>
+          <div class="dia-tots">
+            <div>Local<b id="d-local">$0.00</b></div>
+            <div>Materia prima<b id="d-materia">$0.00</b></div>
+            <div>Sueldos<b id="d-sueldo">$0.00</b></div>
+            <div class="fuerte">Gastado ese día<b id="d-total">$0.00</b></div>
+          </div>
+        </div>
+
+        <div class="cards3">
+          <form class="g-card" id="f-local">
+            <h3><span class="mark mk-local"></span>Gastos del local</h3>
+            <p>Arriendo, servicios básicos, limpieza.</p>
+            <div class="chips" data-destino="local-conc">
+              <button type="button" class="chip">Arriendo</button>
+              <button type="button" class="chip">Luz</button>
+              <button type="button" class="chip">Agua</button>
+              <button type="button" class="chip">Gas</button>
+              <button type="button" class="chip">Internet</button>
+              <button type="button" class="chip">Limpieza</button>
+            </div>
+            <div class="two">
+              <div class="c-field"><label for="local-conc">Concepto</label><input id="local-conc" type="text" placeholder="Ej. Tanque de gas"></div>
+              <div class="c-field"><label for="local-monto">Monto</label><input id="local-monto" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00"></div>
+            </div>
+            <button class="c-btn" type="submit">Anotar gasto</button>
+          </form>
+
+          <form class="g-card" id="f-materia">
+            <h3><span class="mark mk-materia"></span>Materia prima</h3>
+            <p>Todo lo que entra a la olla y a la mesa.</p>
+            <div class="chips" data-destino="materia-conc">
+              <button type="button" class="chip">Albacora</button>
+              <button type="button" class="chip">Yuca</button>
+              <button type="button" class="chip">Cebolla</button>
+              <button type="button" class="chip">Tomate</button>
+              <button type="button" class="chip">Limón</button>
+              <button type="button" class="chip">Chifles</button>
+              <button type="button" class="chip">Cilantro</button>
+              <button type="button" class="chip">Refrescos</button>
+            </div>
+            <div class="two">
+              <div class="c-field"><label for="materia-conc">Concepto</label><input id="materia-conc" type="text" placeholder="Ej. 10 lb de albacora"></div>
+              <div class="c-field"><label for="materia-monto">Monto</label><input id="materia-monto" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00"></div>
+            </div>
+            <button class="c-btn" type="submit">Anotar compra</button>
+          </form>
+
+          <form class="g-card" id="f-sueldo">
+            <h3><span class="mark mk-sueldo"></span>Sueldo de trabajadores</h3>
+            <p>Elige al trabajador y su sueldo se llena solo.</p>
+            <div class="c-field">
+              <label for="s-trab">Trabajador</label>
+              <select id="s-trab"></select>
+            </div>
+            <div class="two">
+              <div class="c-field"><label for="s-sueldo">Sueldo</label><input id="s-sueldo" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00"></div>
+              <div class="c-field"><label for="s-desc">Descontado</label><input id="s-desc" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00"></div>
+            </div>
+            <div class="c-field"><label for="s-motivo">Motivo del descuento (opcional)</label><input id="s-motivo" type="text" placeholder="Ej. Adelanto, faltó un día"></div>
+            <div class="recibe">
+              <span>Sueldo</span><span class="n" id="r-sueldo">$0.00</span>
+              <span>Descontado</span><span class="n rojo" id="r-desc">− $0.00</span>
+              <span class="fin">Recibe</span><span class="n fin" id="r-recibe">$0.00</span>
+            </div>
+            <button class="c-btn" type="submit">Registrar pago</button>
+          </form>
+        </div>
+
+        <div class="recent-title" id="titulo-dia">Anotado este día</div>
+        <div id="lista-gastos-dia"></div>
+      </div>
+
+      <!-- Trabajadores -->
+      <div class="sub" id="sub-trabajadores">
+        <form class="form-trab" id="f-trab">
+          <h3>Nuevo trabajador</h3>
+          <div class="t-row">
+            <div class="c-field"><label for="t-nombre">Nombre</label><input id="t-nombre" type="text" placeholder="Ej. María Pérez"></div>
+            <div class="c-field"><label for="t-cargo">Cargo</label><input id="t-cargo" type="text" placeholder="Ej. Cocinera"></div>
+            <div class="c-field"><label for="t-sueldo">Sueldo por pago</label><input id="t-sueldo" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00"></div>
+            <div class="c-field"><label for="t-frec">Se le paga</label>
+              <select id="t-frec">
+                <option value="diario">Diario</option>
+                <option value="semanal" selected>Semanal</option>
+                <option value="quincenal">Quincenal</option>
+                <option value="mensual">Mensual</option>
+              </select>
+            </div>
+            <button class="c-btn full" type="submit">Agregar</button>
+          </div>
+        </form>
+        <div id="lista-trab"></div>
+      </div>
+
+      <!-- Resumen del mes -->
+      <div class="sub" id="sub-resumen">
+        <div class="dia-bar">
+          <div class="c-field">
+            <label for="c-mes">Mes</label>
+            <input type="month" id="c-mes">
+          </div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi negro"><div class="k-l">Total de transferencias del mes</div><div class="k-v" id="k-transf">$0.00</div><div class="k-s" id="k-transf-s">0 comprobantes</div></div>
+          <div class="kpi"><div class="k-l">Gastos del mes</div><div class="k-v" id="k-gastos">$0.00</div><div class="k-s" id="k-gastos-s">0 registros</div></div>
+          <div class="kpi"><div class="k-l">Queda (transferencias − gastos)</div><div class="k-v" id="k-queda">$0.00</div><div class="k-s" id="k-queda-s">&nbsp;</div></div>
+        </div>
+
+        <div class="bloque">
+          <h3 id="titulo-reparto">En qué se fue el dinero</h3>
+          <div class="barras" id="barras"></div>
+        </div>
+
+        <div class="bloque">
+          <h3>Tabla de gastos del mes</h3>
+          <div class="scroll"><table class="tb stack" id="tb-gastos"></table></div>
+        </div>
+
+        <div class="dos-bloques">
+          <div class="bloque">
+            <h3>Sueldos pagados</h3>
+            <div class="scroll"><table class="tb stack" id="tb-sueldos"></table></div>
+          </div>
+          <div class="bloque">
+            <h3>Transferencias por día</h3>
+            <div class="scroll"><table class="tb" id="tb-transf"></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 </div>
 
+<div class="c-toast" id="c-toast"></div>
 <div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt="Comprobante ampliado"></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
 import {
   getFirestore, collection, addDoc, getDocs, query, where, orderBy, limit,
-  doc, updateDoc, serverTimestamp
+  doc, updateDoc, deleteDoc, onSnapshot, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
 
 // ======= Configuración de Firebase (proyecto luiguies-2f628, compartido con el fichero de clientes) =======
@@ -332,6 +588,7 @@ const receiptsCol = collection(db, "receipts");
       document.getElementById('view-'+btn.dataset.view).classList.add('active');
       if(btn.dataset.view === 'capturas'){ capturasCargadas = 0; document.getElementById('capturas-lista').innerHTML=''; loadCapturas(); }
       if(btn.dataset.view === 'graficas') renderGraficas();
+      if(btn.dataset.view === 'conta') abrirConta();
     });
   });
 
@@ -814,6 +1071,364 @@ const receiptsCol = collection(db, "receipts");
          <div>${leyenda}</div>
        </div>
        <p style="color:var(--muted);font-size:13px;margin-top:10px;">Qué porcentaje de lo vendido en los últimos 7 días corresponde a cada día.</p>`;
+  }
+
+  // =====================================================================
+  // ---------- Contabilidad: gastos del local, materia prima, sueldos ----------
+  // Colecciones: conta_gastos (cada gasto) y conta_trabajadores (equipo y sueldos).
+  // El total de transferencias sale de "receipts" (los comprobantes de esta app).
+  // =====================================================================
+  const gastosCol = collection(db, 'conta_gastos');
+  const trabCol = collection(db, 'conta_trabajadores');
+  const CAT = {
+    local:   { txt:'Gastos del local', corto:'Local', mk:'mk-local', color:'#111111' },
+    materia: { txt:'Materia prima', corto:'Materia prima', mk:'mk-materia', color:'#8A8A8A' },
+    sueldo:  { txt:'Sueldo de trabajadores', corto:'Sueldos', mk:'mk-sueldo', color:'repeating-linear-gradient(45deg,#111 0 3px,#fff 3px 6px)' }
+  };
+  const FREC = { diario:'Diario', semanal:'Semanal', quincenal:'Quincenal', mensual:'Mensual' };
+
+  let trabajadores = [];
+  let gastosMesDia = [];
+  let mesDiaEscuchado = null, cortarMesDia = null;
+  let gastosMesRes = [];
+  let recibosMesRes = [];
+  let mesResEscuchado = null, cortarMesRes = null;
+  let subConta = 'registro';
+  let contaIniciada = false;
+
+  const $ = id => document.getElementById(id);
+  const num = v => { const n = parseFloat(String(v).replace(',','.')); return isNaN(n) ? 0 : Math.round(n*100)/100; };
+  const sumar = (lista, campo) => lista.reduce((s,x)=>s+(Number(x[campo])||0),0);
+  const esc = t => String(t==null?'':t).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const plural = (n, uno, varios) => `${n} ${n===1?uno:varios}`;
+  function mesLargo(m){ const [y,mm] = m.split('-').map(Number); return `${MESES[mm-1]} de ${y}`; }
+  function fechaCorta(ds){ const i = diaInfo(ds); return `${i.abbr} ${i.dia}`; }
+
+  function toast(msg){
+    const t = $('c-toast');
+    t.textContent = msg;
+    t.classList.add('ver');
+    clearTimeout(t._t);
+    t._t = setTimeout(()=>t.classList.remove('ver'), 2200);
+  }
+  function errConta(e){
+    console.error(e);
+    showError('No se pudo guardar o leer la contabilidad. Revisa las reglas de Firestore (colecciones conta_gastos y conta_trabajadores). Detalle: '+(e.message||e));
+  }
+  // Botón de borrar que pide un segundo toque para confirmar
+  function botonBorrar(texto, accion){
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'c-del'; b.textContent = texto;
+    b.addEventListener('click', ()=>{
+      if(b.classList.contains('confirmar')){ accion(); return; }
+      b.classList.add('confirmar'); b.textContent = '¿Seguro?';
+      setTimeout(()=>{ b.classList.remove('confirmar'); b.textContent = texto; }, 3000);
+    });
+    return b;
+  }
+
+  function abrirConta(){
+    if(!contaIniciada){
+      contaIniciada = true;
+      const hoy = todayStr();
+      $('c-dia').value = hoy;
+      $('c-mes').value = hoy.slice(0,7);
+      onSnapshot(query(trabCol, orderBy('creado','asc')), snap=>{
+        trabajadores = snap.docs.map(d=>({id:d.id, ...d.data()}));
+        llenarSelectTrab();
+        if(subConta === 'trabajadores') renderTrab();
+      }, errConta);
+      escucharMesDia(hoy.slice(0,7));
+    }
+    renderSubConta();
+  }
+
+  document.querySelectorAll('#conta-seg button').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      subConta = b.dataset.sub;
+      document.querySelectorAll('#conta-seg button').forEach(x=>x.classList.toggle('active', x===b));
+      document.querySelectorAll('#view-conta .sub').forEach(s=>s.classList.toggle('active', s.id==='sub-'+subConta));
+      renderSubConta();
+    });
+  });
+
+  function renderSubConta(){
+    if(subConta === 'registro') renderDia();
+    if(subConta === 'trabajadores') renderTrab();
+    if(subConta === 'resumen') cargarResumen($('c-mes').value || todayStr().slice(0,7), true);
+  }
+
+  // ---------- Registro diario ----------
+  function escucharMesDia(mes){
+    if(mes === mesDiaEscuchado) return;
+    mesDiaEscuchado = mes;
+    if(cortarMesDia) cortarMesDia();
+    gastosMesDia = [];
+    cortarMesDia = onSnapshot(query(gastosCol, where('mes','==',mes)), snap=>{
+      gastosMesDia = snap.docs.map(d=>({id:d.id, ...d.data()}));
+      renderDia();
+      if(mes === mesResEscuchado){ gastosMesRes = gastosMesDia; renderResumen(); }
+    }, errConta);
+  }
+
+  $('c-dia').addEventListener('change', ()=>{
+    if(!$('c-dia').value) $('c-dia').value = todayStr();
+    escucharMesDia($('c-dia').value.slice(0,7));
+    renderDia();
+  });
+
+  document.querySelectorAll('#view-conta .chips').forEach(grupo=>{
+    const destino = $(grupo.dataset.destino);
+    grupo.querySelectorAll('.chip').forEach(chip=>{
+      chip.addEventListener('click', ()=>{
+        destino.value = chip.textContent;
+        const monto = grupo.parentNode.querySelector('input[type="number"]');
+        if(monto) monto.focus();
+      });
+    });
+  });
+
+  function guardarGasto(datos){
+    const dia = $('c-dia').value || todayStr();
+    return addDoc(gastosCol, { ...datos, dia, mes: dia.slice(0,7), creado: serverTimestamp() });
+  }
+
+  function formSimple(idForm, tipo){
+    const conc = $(tipo+'-conc'), monto = $(tipo+'-monto');
+    $(idForm).addEventListener('submit', e=>{
+      e.preventDefault();
+      const c = conc.value.trim(), m = num(monto.value);
+      if(!c){ toast('Escribe el concepto del gasto.'); return; }
+      if(m <= 0){ toast('Ingresa un monto mayor a cero.'); return; }
+      guardarGasto({ tipo, concepto:c, monto:m }).then(()=>{
+        conc.value = ''; monto.value = '';
+        toast(`Anotado: ${c} ${money(m)}`);
+      }).catch(errConta);
+    });
+  }
+  formSimple('f-local', 'local');
+  formSimple('f-materia', 'materia');
+
+  // Sueldo con descuento
+  const sTrab = $('s-trab'), sSueldo = $('s-sueldo'), sDesc = $('s-desc'), sMotivo = $('s-motivo');
+  function trabElegido(){ return trabajadores.find(t=>t.id===sTrab.value); }
+  function llenarSelectTrab(){
+    const previo = sTrab.value;
+    if(trabajadores.length === 0){
+      sTrab.innerHTML = '<option value="">Primero agrega trabajadores</option>';
+      sSueldo.value = '';
+    }else{
+      sTrab.innerHTML = trabajadores.map(t=>`<option value="${esc(t.id)}">${esc(t.nombre)}${t.cargo?' · '+esc(t.cargo):''} (${esc(FREC[t.frecuencia]||'')})</option>`).join('');
+      if(previo && trabajadores.some(t=>t.id===previo)) sTrab.value = previo;
+      else { const t = trabElegido(); sSueldo.value = t ? t.sueldo : ''; }
+    }
+    calcRecibe();
+  }
+  function calcRecibe(){
+    const s = num(sSueldo.value), d = num(sDesc.value);
+    $('r-sueldo').textContent = money(s);
+    $('r-desc').textContent = '− '+money(d);
+    $('r-recibe').textContent = money(s-d);
+    $('r-recibe').style.color = (s-d) < 0 ? '#B23B3B' : '';
+  }
+  sTrab.addEventListener('change', ()=>{ const t = trabElegido(); sSueldo.value = t ? t.sueldo : ''; calcRecibe(); });
+  sSueldo.addEventListener('input', calcRecibe);
+  sDesc.addEventListener('input', calcRecibe);
+
+  $('f-sueldo').addEventListener('submit', e=>{
+    e.preventDefault();
+    const t = trabElegido();
+    if(!t){ toast('Agrega un trabajador en la pestaña Trabajadores.'); return; }
+    const sueldo = num(sSueldo.value), desc = num(sDesc.value);
+    if(sueldo <= 0){ toast('Ingresa el sueldo.'); return; }
+    if(desc > sueldo){ toast('El descuento no puede ser mayor que el sueldo.'); return; }
+    guardarGasto({
+      tipo:'sueldo', concepto:'Sueldo '+t.nombre, trabajadorId:t.id, trabajador:t.nombre,
+      sueldo, descontado:desc, motivo:sMotivo.value.trim(), monto: Math.round((sueldo-desc)*100)/100
+    }).then(()=>{
+      sDesc.value = ''; sMotivo.value = ''; sSueldo.value = t.sueldo; calcRecibe();
+      toast(`${t.nombre} recibe ${money(sueldo-desc)}`);
+    }).catch(errConta);
+  });
+
+  function renderDia(){
+    const dia = $('c-dia').value;
+    if(!dia) return;
+    const delDia = gastosMesDia.filter(g=>g.dia===dia).sort((a,b)=>tsCreado(a)-tsCreado(b));
+    const porTipo = t => sumar(delDia.filter(g=>g.tipo===t), 'monto');
+    $('d-local').textContent = money(porTipo('local'));
+    $('d-materia').textContent = money(porTipo('materia'));
+    $('d-sueldo').textContent = money(porTipo('sueldo'));
+    $('d-total').textContent = money(sumar(delDia,'monto'));
+    $('titulo-dia').textContent = 'Anotado el ' + formatLargo(dia);
+    const cont = $('lista-gastos-dia');
+    cont.innerHTML = '';
+    if(delDia.length === 0){
+      cont.innerHTML = '<div class="empty-note">Nada anotado este día. Usa las tres tarjetas de arriba; cada gasto se guarda al instante.</div>';
+      return;
+    }
+    delDia.forEach(g=>{
+      const c = CAT[g.tipo] || CAT.local;
+      const fila = document.createElement('div');
+      fila.className = 'g-item';
+      const det = g.tipo === 'sueldo'
+        ? `Sueldo ${money(g.sueldo)} − descontado ${money(g.descontado)}${g.motivo ? ' ('+g.motivo+')' : ''}`
+        : c.txt;
+      fila.innerHTML = `<span class="mark ${c.mk}"></span><div><div class="conc">${esc(g.concepto)}</div><div class="det">${esc(det)}</div></div><span class="monto">${money(g.monto)}</span>`;
+      fila.appendChild(botonBorrar('Borrar', ()=>{
+        deleteDoc(doc(db,'conta_gastos',g.id)).then(()=>toast('Gasto borrado.')).catch(errConta);
+      }));
+      cont.appendChild(fila);
+    });
+  }
+  function tsCreado(g){ return g.creado && g.creado.toMillis ? g.creado.toMillis() : Infinity; }
+
+  // ---------- Trabajadores ----------
+  $('f-trab').addEventListener('submit', e=>{
+    e.preventDefault();
+    const nombre = $('t-nombre').value.trim(), sueldo = num($('t-sueldo').value);
+    if(!nombre){ toast('Escribe el nombre del trabajador.'); return; }
+    if(sueldo <= 0){ toast('Ingresa el sueldo.'); return; }
+    addDoc(trabCol, { nombre, cargo:$('t-cargo').value.trim(), sueldo, frecuencia:$('t-frec').value, creado: serverTimestamp() })
+      .then(()=>{ $('t-nombre').value=''; $('t-cargo').value=''; $('t-sueldo').value=''; toast('Trabajador agregado.'); })
+      .catch(errConta);
+  });
+
+  function campo(etiqueta, el){
+    const w = document.createElement('div'); w.className = 'c-field';
+    const l = document.createElement('label'); l.textContent = etiqueta;
+    w.appendChild(l); w.appendChild(el); return w;
+  }
+  function renderTrab(){
+    const cont = $('lista-trab');
+    cont.innerHTML = '';
+    if(trabajadores.length === 0){
+      cont.innerHTML = '<div class="empty-note">Aún no hay trabajadores. Agrégalos arriba con su sueldo y cada cuánto se les paga; luego registras sus pagos en un toque.</div>';
+      return;
+    }
+    trabajadores.forEach(t=>{
+      const ref = doc(db,'conta_trabajadores',t.id);
+      const fila = document.createElement('div'); fila.className = 't-row';
+      const iN = document.createElement('input'); iN.type='text'; iN.value = t.nombre;
+      iN.addEventListener('change', ()=>updateDoc(ref,{nombre: iN.value.trim()||t.nombre}).catch(errConta));
+      const iC = document.createElement('input'); iC.type='text'; iC.value = t.cargo||'';
+      iC.addEventListener('change', ()=>updateDoc(ref,{cargo: iC.value.trim()}).catch(errConta));
+      const iS = document.createElement('input'); iS.type='number'; iS.step='0.01'; iS.min='0'; iS.inputMode='decimal'; iS.value = t.sueldo;
+      iS.addEventListener('change', ()=>updateDoc(ref,{sueldo: num(iS.value)}).then(()=>toast('Sueldo actualizado.')).catch(errConta));
+      const sF = document.createElement('select');
+      sF.innerHTML = Object.keys(FREC).map(k=>`<option value="${k}"${k===t.frecuencia?' selected':''}>${FREC[k]}</option>`).join('');
+      sF.addEventListener('change', ()=>updateDoc(ref,{frecuencia: sF.value}).catch(errConta));
+      fila.appendChild(campo('Nombre', iN));
+      fila.appendChild(campo('Cargo', iC));
+      fila.appendChild(campo('Sueldo por pago', iS));
+      fila.appendChild(campo('Se le paga', sF));
+      const del = botonBorrar('Eliminar', ()=>deleteDoc(ref).then(()=>toast('Trabajador eliminado. Sus pagos anteriores se conservan.')).catch(errConta));
+      del.classList.add('full');
+      fila.appendChild(del);
+      cont.appendChild(fila);
+    });
+  }
+
+  // ---------- Resumen del mes ----------
+  $('c-mes').addEventListener('change', ()=>{
+    if(!$('c-mes').value) $('c-mes').value = todayStr().slice(0,7);
+    cargarResumen($('c-mes').value, true);
+  });
+
+  async function cargarResumen(mes, refrescarRecibos){
+    if(mes !== mesResEscuchado){
+      mesResEscuchado = mes;
+      if(cortarMesRes) cortarMesRes();
+      gastosMesRes = [];
+      cortarMesRes = onSnapshot(query(gastosCol, where('mes','==',mes)), snap=>{
+        gastosMesRes = snap.docs.map(d=>({id:d.id, ...d.data()}));
+        renderResumen();
+      }, errConta);
+    }
+    if(refrescarRecibos){
+      try{
+        const snap = await getDocs(query(receiptsCol, where('date','>=',mes+'-01'), where('date','<=',mes+'-31')));
+        if(mes !== mesResEscuchado) return;
+        recibosMesRes = snap.docs.map(d=>d.data());
+      }catch(e){ errConta(e); }
+    }
+    renderResumen();
+  }
+
+  function renderResumen(){
+    const mes = mesResEscuchado;
+    if(!mes) return;
+    const nombreMes = mesLargo(mes);
+    const totTransf = sumar(recibosMesRes, 'amount');
+    const porRevisar = recibosMesRes.filter(r=>r.needsReview).length;
+    const totGastos = sumar(gastosMesRes, 'monto');
+    const queda = totTransf - totGastos;
+
+    $('k-transf').textContent = money(totTransf);
+    $('k-transf-s').textContent = plural(recibosMesRes.length,'comprobante','comprobantes') + (porRevisar ? ` · ${porRevisar} por revisar` : '');
+    $('k-gastos').textContent = money(totGastos);
+    $('k-gastos-s').textContent = plural(gastosMesRes.length,'registro','registros');
+    $('k-queda').textContent = (queda<0?'−':'') + money(Math.abs(queda));
+    $('k-queda').style.color = queda < 0 ? '#B23B3B' : '#1E7D45';
+    $('k-queda-s').textContent = totTransf ? `Los gastos son el ${Math.round(totGastos/totTransf*100)}% de las transferencias` : 'Sin transferencias este mes';
+
+    // Barras por categoría
+    const tipos = ['materia','sueldo','local'];
+    const tot = {}; tipos.forEach(t=>tot[t] = sumar(gastosMesRes.filter(g=>g.tipo===t),'monto'));
+    const mayor = Math.max(...tipos.map(t=>tot[t])) || 1;
+    tipos.sort((a,b)=>tot[b]-tot[a]);
+    $('titulo-reparto').textContent = totGastos ? `En ${MESES[Number(mes.slice(5))-1]} lo que más pesó fue ${CAT[tipos[0]].txt.toLowerCase()}` : 'En qué se fue el dinero';
+    $('barras').innerHTML = tipos.map(t=>{
+      const pct = totGastos ? Math.round(tot[t]/totGastos*100) : 0;
+      return `<div class="barra"><span>${CAT[t].corto}</span><div class="pista"><div class="relleno" style="width:${tot[t]/mayor*100}%;background:${CAT[t].color}"></div></div><span class="v">${money(tot[t])} · ${pct}%</span></div>`;
+    }).join('');
+
+    // Tabla de gastos agrupada
+    let filas = '';
+    ['local','materia','sueldo'].forEach(t=>{
+      const grupo = gastosMesRes.filter(g=>g.tipo===t).sort((a,b)=>a.dia<b.dia?-1:a.dia>b.dia?1:0);
+      if(!grupo.length) return;
+      grupo.forEach(g=>{
+        filas += `<tr><td data-l="Fecha">${esc(fechaCorta(g.dia))}</td>`+
+          `<td data-l="Categoría"><span class="cat"><span class="mark ${CAT[t].mk}"></span>${CAT[t].corto}</span></td>`+
+          `<td data-l="Concepto">${esc(g.concepto)}${g.motivo?` <span style="color:var(--muted)">(${esc(g.motivo)})</span>`:''}</td>`+
+          `<td data-l="Descontado" class="num">${g.tipo==='sueldo' && g.descontado ? `<span class="rojo">−${money(g.descontado)}</span>` : '—'}</td>`+
+          `<td data-l="Monto" class="num">${money(g.monto)}</td></tr>`;
+      });
+      filas += `<tr class="subt"><td colspan="4">Subtotal ${CAT[t].txt.toLowerCase()}</td><td class="num">${money(tot[t])}</td></tr>`;
+    });
+    $('tb-gastos').innerHTML = gastosMesRes.length
+      ? `<thead><tr><th>Fecha</th><th>Categoría</th><th>Concepto</th><th class="num">Descontado</th><th class="num">Monto</th></tr></thead><tbody>${filas}`+
+        `<tr class="tot"><td colspan="4">Total gastado en ${esc(nombreMes)}</td><td class="num">${money(totGastos)}</td></tr></tbody>`
+      : `<tbody><tr><td class="empty-note">No hay gastos anotados en ${esc(nombreMes)}.</td></tr></tbody>`;
+
+    // Sueldos por trabajador
+    const porT = {};
+    gastosMesRes.filter(g=>g.tipo==='sueldo').forEach(g=>{
+      const k = g.trabajadorId || g.trabajador;
+      if(!porT[k]) porT[k] = { nombre:g.trabajador, pagos:0, sueldo:0, desc:0, recibido:0 };
+      porT[k].pagos++; porT[k].sueldo += g.sueldo||0; porT[k].desc += g.descontado||0; porT[k].recibido += g.monto||0;
+    });
+    const lt = Object.values(porT);
+    const tDesc = sumar(lt,'desc');
+    $('tb-sueldos').innerHTML = lt.length
+      ? `<thead><tr><th>Trabajador</th><th class="num">Pagos</th><th class="num">Sueldo</th><th class="num">Descontado</th><th class="num">Recibió</th></tr></thead><tbody>`+
+        lt.map(x=>`<tr><td data-l="Trabajador">${esc(x.nombre)}</td><td data-l="Pagos" class="num">${x.pagos}</td><td data-l="Sueldo" class="num">${money(x.sueldo)}</td><td data-l="Descontado" class="num rojo">${x.desc?'−'+money(x.desc):'—'}</td><td data-l="Recibió" class="num">${money(x.recibido)}</td></tr>`).join('')+
+        `<tr class="tot"><td colspan="2">Total recibido</td><td class="num m-hide">${money(sumar(lt,'sueldo'))}</td><td class="num rojo m-hide">${tDesc?'−'+money(tDesc):'—'}</td><td class="num">${money(sumar(lt,'recibido'))}</td></tr></tbody>`
+      : '<tbody><tr><td class="empty-note">Sin pagos de sueldo este mes.</td></tr></tbody>';
+
+    // Transferencias por día (de los comprobantes)
+    const porDia = {};
+    recibosMesRes.forEach(r=>{
+      if(!porDia[r.date]) porDia[r.date] = { n:0, total:0 };
+      porDia[r.date].n++; porDia[r.date].total += Number(r.amount)||0;
+    });
+    const dias = Object.keys(porDia).sort();
+    $('tb-transf').innerHTML = dias.length
+      ? `<thead><tr><th>Día</th><th class="num">Comprobantes</th><th class="num">Total</th></tr></thead><tbody>`+
+        dias.map(d=>`<tr><td>${esc(fechaCorta(d))}</td><td class="num">${porDia[d].n}</td><td class="num verde">${money(porDia[d].total)}</td></tr>`).join('')+
+        `<tr class="tot"><td>Total del mes</td><td class="num">${recibosMesRes.length}</td><td class="num verde">${money(totTransf)}</td></tr></tbody>`
+      : `<tbody><tr><td class="empty-note">No hay comprobantes en ${esc(nombreMes)}.</td></tr></tbody>`;
   }
 
   init();
